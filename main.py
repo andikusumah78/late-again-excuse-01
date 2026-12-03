@@ -20,6 +20,10 @@ def main():
         raise SystemExit("entry line must be 1-159 characters")
     if not line.strip():
         raise SystemExit("entry line must not be only whitespace")
+    if line != line.strip():
+        raise SystemExit("entry line must not have leading or trailing whitespace")
+    if any(ord(ch) < 0x20 and ch not in "\t" for ch in line):
+        raise SystemExit("entry line must not hold control characters")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry must be exactly one line")
     os.makedirs("/output", exist_ok=True)
